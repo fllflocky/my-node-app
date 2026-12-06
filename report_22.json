@@ -1,0 +1,119 @@
+{
+  "targetDir": "D:\\гит\\my-node-app\\project_22",
+  "stats": {
+    "foldersCount": 7,
+    "filesCount": 14,
+    "totalSize": 529,
+    "extensions": {
+      ".txt": {
+        "count": 7,
+        "size": 291
+      },
+      ".md": {
+        "count": 7,
+        "size": 238
+      }
+    },
+    "allFiles": [
+      {
+        "name": "info.txt",
+        "path": "data\\info.txt",
+        "size": 34,
+        "ext": ".txt"
+      },
+      {
+        "name": "info.txt",
+        "path": "data\\input\\info.txt",
+        "size": 49,
+        "ext": ".txt"
+      },
+      {
+        "name": "README.md",
+        "path": "data\\input\\README.md",
+        "size": 34,
+        "ext": ".md"
+      },
+      {
+        "name": "README.md",
+        "path": "data\\README.md",
+        "size": 34,
+        "ext": ".md"
+      },
+      {
+        "name": "info.txt",
+        "path": "data\\results\\info.txt",
+        "size": 51,
+        "ext": ".txt"
+      },
+      {
+        "name": "README.md",
+        "path": "data\\results\\README.md",
+        "size": 34,
+        "ext": ".md"
+      },
+      {
+        "name": "info.txt",
+        "path": "src\\components\\info.txt",
+        "size": 42,
+        "ext": ".txt"
+      },
+      {
+        "name": "README.md",
+        "path": "src\\components\\README.md",
+        "size": 34,
+        "ext": ".md"
+      },
+      {
+        "name": "info.txt",
+        "path": "src\\info.txt",
+        "size": 45,
+        "ext": ".txt"
+      },
+      {
+        "name": "info.txt",
+        "path": "src\\modules\\info.txt",
+        "size": 34,
+        "ext": ".txt"
+      },
+      {
+        "name": "README.md",
+        "path": "src\\modules\\README.md",
+        "size": 34,
+        "ext": ".md"
+      },
+      {
+        "name": "README.md",
+        "path": "src\\README.md",
+        "size": 34,
+        "ext": ".md"
+      },
+      {
+        "name": "info.txt",
+        "path": "src\\utils\\info.txt",
+        "size": 36,
+        "ext": ".txt"
+      },
+      {
+        "name": "README.md",
+        "path": "src\\utils\\README.md",
+        "size": 34,
+        "ext": ".md"
+      }
+    ],
+    "variantMatches": []
+  },
+  "top5Big": [
+    "data\\results\\info.txt",
+    "data\\input\\info.txt",
+    "src\\info.txt",
+    "src\\components\\info.txt",
+    "src\\utils\\info.txt"
+  ],
+  "top5Small": [
+    "src\\utils\\README.md",
+    "src\\README.md",
+    "src\\modules\\README.md",
+    "src\\modules\\info.txt",
+    "src\\components\\README.md"
+  ]
+}
