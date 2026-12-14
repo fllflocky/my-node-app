@@ -1,4 +1,4 @@
-﻿const Koa = require('koa');
+const Koa = require('koa');
 const Router = require('@koa/router');
 const bodyParser = require('koa-bodyparser');
 
@@ -8,17 +8,17 @@ const PORT = 3000;
 
 app.use(bodyParser());
 
-// Middleware обработки ошибок
+// Middleware \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0438 \u043e\u0448\u0438\u0431\u043e\u043a
 app.use(async (ctx, next) => {
   try {
     await next();
   } catch (err) {
     ctx.status = err.status || 500;
-    ctx.body = { error: err.message || 'Внутренняя ошибка сервера', status: ctx.status };
+    ctx.body = { error: err.message || '\u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u044f\u044f \u043e\u0448\u0438\u0431\u043a\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430', status: ctx.status };
   }
 });
 
-// Middleware логирования
+// Middleware \u043b\u043e\u0433\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f
 app.use(async (ctx, next) => {
   const start = Date.now();
   await next();
@@ -27,20 +27,20 @@ app.use(async (ctx, next) => {
   console.log(`[${time}] ${ctx.method} ${ctx.url} - ${ms}ms`);
 });
 
-// 1. Генерация данных на основе номера группы 478
+// 1. \u0413\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u044f \u0434\u0430\u043d\u043d\u044b\u0445 \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0435 \u043d\u043e\u043c\u0435\u0440\u0430 \u0433\u0440\u0443\u043f\u043f\u044b 478
 function generateStudents() {
   const firstNames = [
-    'Алексей', 'Анна', 'Иван', 'Мария', 'Петр', 'Елена', 'Дмитрий', 'Ольга', 'Сергей', 'Наталья',
-    'Андрей', 'Татьяна', 'Никита', 'Екатерина', 'Александр', 'Ирина', 'Максим', 'Светлана', 'Владимир', 'Юлия'
+    '\u0410\u043b\u0435\u043a\u0441\u0435\u0439', '\u0410\u043d\u043d\u0430', '\u0418\u0432\u0430\u043d', '\u041c\u0430\u0440\u0438\u044f', '\u041f\u0435\u0442\u0440', '\u0415\u043b\u0435\u043d\u0430', '\u0414\u043c\u0438\u0442\u0440\u0438\u0439', '\u041e\u043b\u044c\u0433\u0430', '\u0421\u0435\u0440\u0433\u0435\u0439', '\u041d\u0430\u0442\u0430\u043b\u044c\u044f',
+    '\u0410\u043d\u0434\u0440\u0435\u0439', '\u0422\u0430\u0442\u044c\u044f\u043d\u0430', '\u041d\u0438\u043a\u0438\u0442\u0430', '\u0415\u043a\u0430\u0442\u0435\u0440\u0438\u043d\u0430', '\u0410\u043b\u0435\u043a\u0441\u0430\u043d\u0434\u0440', '\u0418\u0440\u0438\u043d\u0430', '\u041c\u0430\u043a\u0441\u0438\u043c', '\u0421\u0432\u0435\u0442\u043b\u0430\u043d\u0430', '\u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440', '\u042e\u043b\u0438\u044f'
   ];
   const lastNames = [
-    'Иванов', 'Петров', 'Сидоров', 'Смирнов', 'Кузнецов', 'Попов', 'Васильев', 'Соколов', 'Михайлов', 'Новиков',
-    'Федоров', 'Морозов', 'Волков', 'Алексеев', 'Лебедев', 'Семенов', 'Егоров', 'Павлов', 'Козлов', 'Степанов'
+    '\u0418\u0432\u0430\u043d\u043e\u0432', '\u041f\u0435\u0442\u0440\u043e\u0432', '\u0421\u0438\u0434\u043e\u0440\u043e\u0432', '\u0421\u043c\u0438\u0440\u043d\u043e\u0432', '\u041a\u0443\u0437\u043d\u0435\u0446\u043e\u0432', '\u041f\u043e\u043f\u043e\u0432', '\u0412\u0430\u0441\u0438\u043b\u044c\u0435\u0432', '\u0421\u043e\u043a\u043e\u043b\u043e\u0432', '\u041c\u0438\u0445\u0430\u0439\u043b\u043e\u0432', '\u041d\u043e\u0432\u0438\u043a\u043e\u0432',
+    '\u0424\u0435\u0434\u043e\u0440\u043e\u0432', '\u041c\u043e\u0440\u043e\u0437\u043e\u0432', '\u0412\u043e\u043b\u043a\u043e\u0432', '\u0410\u043b\u0435\u043a\u0441\u0435\u0435\u0432', '\u041b\u0435\u0431\u0435\u0434\u0435\u0432', '\u0421\u0435\u043c\u0435\u043d\u043e\u0432', '\u0415\u0433\u043e\u0440\u043e\u0432', '\u041f\u0430\u0432\u043b\u043e\u0432', '\u041a\u043e\u0437\u043b\u043e\u0432', '\u0421\u0442\u0435\u043f\u0430\u043d\u043e\u0432'
   ];
   const groups = ['478', '479', '480'];
 
   const students = [];
-  // Используем цифры из номера группы 478 (4, 78) для детерминированной генерации
+  // \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u043c \u0446\u0438\u0444\u0440\u044b \u0438\u0437 \u043d\u043e\u043c\u0435\u0440\u0430 \u0433\u0440\u0443\u043f\u043f\u044b 478 (4, 78) \u0434\u043b\u044f \u0434\u0435\u0442\u0435\u0440\u043c\u0438\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0439 \u0433\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u0438
   const groupSeedA = 4;
   const groupSeedB = 78;
 
@@ -62,18 +62,18 @@ function generateStudents() {
 let students = generateStudents();
 let nextId = students.length + 1;
 
-// 2-4. GET /students с пагинацией, сортировкой и поиском
+// 2-4. GET /students \u0441 \u043f\u0430\u0433\u0438\u043d\u0430\u0446\u0438\u0435\u0439, \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u043e\u0439 \u0438 \u043f\u043e\u0438\u0441\u043a\u043e\u043c
 router.get('/students', (ctx) => {
   let result = [...students];
 
-  // Поиск по имени (регистронезависимый)
+  // \u041f\u043e\u0438\u0441\u043a \u043f\u043e \u0438\u043c\u0435\u043d\u0438 (\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u043e\u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u0439)
   const { search, sort } = ctx.query;
   if (search) {
     const q = String(search).toLowerCase();
     result = result.filter((s) => s.name.toLowerCase().includes(q));
   }
 
-  // Сортировка
+  // \u0421\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0430
   if (sort === 'name') {
     result.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   } else if (sort === '-name') {
@@ -96,30 +96,30 @@ router.get('/students', (ctx) => {
   };
 });
 
-// GET /students/:id - один студент
+// GET /students/:id - \u043e\u0434\u0438\u043d \u0441\u0442\u0443\u0434\u0435\u043d\u0442
 router.get('/students/:id', (ctx) => {
   const id = Number(ctx.params.id);
   const student = students.find((s) => s.id === id);
   if (!student) {
     ctx.status = 404;
-    ctx.body = { error: 'Студент не найден' };
+    ctx.body = { error: '\u0421\u0442\u0443\u0434\u0435\u043d\u0442 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d' };
     return;
   }
   ctx.body = student;
 });
 
-// POST /students - добавить студента
+// POST /students - \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0430
 router.post('/students', (ctx) => {
   const { name, group, course } = ctx.request.body || {};
   if (!name || !group || course === undefined || String(name).trim() === '' || String(group).trim() === '') {
     ctx.status = 400;
-    ctx.body = { error: 'Некорректные данные: обязательные поля name, group, course' };
+    ctx.body = { error: '\u041d\u0435\u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435: \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043f\u043e\u043b\u044f name, group, course' };
     return;
   }
   const courseNum = Number(course);
   if (Number.isNaN(courseNum) || courseNum < 1 || courseNum > 6) {
     ctx.status = 400;
-    ctx.body = { error: 'Поле course должно быть числом от 1 до 6' };
+    ctx.body = { error: '\u041f\u043e\u043b\u0435 course \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0447\u0438\u0441\u043b\u043e\u043c \u043e\u0442 1 \u0434\u043e 6' };
     return;
   }
   const newStudent = { id: nextId++, name: String(name).trim(), group: String(group).trim(), course: courseNum };
@@ -128,20 +128,20 @@ router.post('/students', (ctx) => {
   ctx.body = newStudent;
 });
 
-// PUT /students/:id - обновить студента
+// PUT /students/:id - \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0430
 router.put('/students/:id', (ctx) => {
   const id = Number(ctx.params.id);
   const student = students.find((s) => s.id === id);
   if (!student) {
     ctx.status = 404;
-    ctx.body = { error: 'Студент не найден' };
+    ctx.body = { error: '\u0421\u0442\u0443\u0434\u0435\u043d\u0442 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d' };
     return;
   }
   const { name, group, course } = ctx.request.body || {};
   if (name !== undefined) {
     if (String(name).trim() === '') {
       ctx.status = 400;
-      ctx.body = { error: 'Имя не может быть пустым' };
+      ctx.body = { error: '\u0418\u043c\u044f \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u043f\u0443\u0441\u0442\u044b\u043c' };
       return;
     }
     student.name = String(name).trim();
@@ -149,7 +149,7 @@ router.put('/students/:id', (ctx) => {
   if (group !== undefined) {
     if (String(group).trim() === '') {
       ctx.status = 400;
-      ctx.body = { error: 'Группа не может быть пустой' };
+      ctx.body = { error: '\u0413\u0440\u0443\u043f\u043f\u0430 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u043f\u0443\u0441\u0442\u043e\u0439' };
       return;
     }
     student.group = String(group).trim();
@@ -158,7 +158,7 @@ router.put('/students/:id', (ctx) => {
     const courseNum = Number(course);
     if (Number.isNaN(courseNum) || courseNum < 1 || courseNum > 6) {
       ctx.status = 400;
-      ctx.body = { error: 'Поле course должно быть числом от 1 до 6' };
+      ctx.body = { error: '\u041f\u043e\u043b\u0435 course \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0447\u0438\u0441\u043b\u043e\u043c \u043e\u0442 1 \u0434\u043e 6' };
       return;
     }
     student.course = courseNum;
@@ -166,23 +166,23 @@ router.put('/students/:id', (ctx) => {
   ctx.body = student;
 });
 
-// DELETE /students/:id - удалить студента
+// DELETE /students/:id - \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0430
 router.delete('/students/:id', (ctx) => {
   const id = Number(ctx.params.id);
   const index = students.findIndex((s) => s.id === id);
   if (index === -1) {
     ctx.status = 404;
-    ctx.body = { error: 'Студент не найден' };
+    ctx.body = { error: '\u0421\u0442\u0443\u0434\u0435\u043d\u0442 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d' };
     return;
   }
   students.splice(index, 1);
-  ctx.body = { message: 'Студент удалён' };
+  ctx.body = { message: '\u0421\u0442\u0443\u0434\u0435\u043d\u0442 \u0443\u0434\u0430\u043b\u0451\u043d' };
 });
 
 app.use(router.routes());
 app.use(router.allowedMethods());
 
 app.listen(PORT, () => {
-  console.log(`Сервер запущен на http://localhost:${PORT}`);
-  console.log(`Сгенерировано студентов: ${students.length}`);
+  console.log(`\u0421\u0435\u0440\u0432\u0435\u0440 \u0437\u0430\u043f\u0443\u0449\u0435\u043d \u043d\u0430 http://localhost:${PORT}`);
+  console.log(`\u0421\u0433\u0435\u043d\u0435\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u043e\u0432: ${students.length}`);
 });
