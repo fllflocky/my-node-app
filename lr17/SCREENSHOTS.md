@@ -62,7 +62,7 @@ echo "my-project" | node task3.js init --no-interactive
 node task4.js process --files demo/a.txt demo/b.txt demo/c.txt
 node task4.js process --files demo/a.txt demo/missing.txt
 node task4.js process --files demo/a.txt > result.json
-type result.json
+cat result.json
 ```
 
 Скрины:
@@ -79,21 +79,21 @@ npm link
 my-cli --help
 my-cli init --name my-app --type cli
 my-cli build --dry-run
-copy config.example.json config.json
+cp config.example.json config.json
 my-cli build
 my-cli test --coverage
-del config.json
+rm config.json
 my-cli build
-set NODE_ENV=development && my-cli build
-set NODE_ENV=production && my-cli build
+NODE_ENV=development my-cli build
+NODE_ENV=production my-cli build
 npm test
 npm run build:bin
-dist-bin\my-cli.exe --version
-dist-bin\my-cli.exe init --name test --type cli
+dist-bin/my-cli.exe --version
+dist-bin/my-cli.exe init --name test --type cli
 ```
 
 Скрины:
-1. Структура проекта: `tree /F` (или `find . -maxdepth 2 -type f` в Git Bash).
+1. Структура проекта: `find . -maxdepth 2 -type f` (в Git Bash).
 2. `init`.
 3. `build` (успешный и/или dry-run).
 4. `test --coverage`.

@@ -42,7 +42,7 @@ npm link
 my-cli --help
 my-cli init --name my-app --type cli
 my-cli build --dry-run
-copy config.example.json config.json
+cp config.example.json config.json
 my-cli build
 my-cli test --coverage
 my-cli deploy --env production
@@ -58,8 +58,8 @@ npm test
 
 ```bash
 npm run build:bin
-dist-bin\my-cli.exe --version
-dist-bin\my-cli.exe init --name test --type cli
+dist-bin/my-cli.exe --version
+dist-bin/my-cli.exe init --name test --type cli
 ```
 
 ### Обработка ошибок
@@ -68,10 +68,10 @@ dist-bin\my-cli.exe init --name test --type cli
 - В `production` — краткое сообщение, в `development` — стектрейс.
 
 ```bash
-del config.json
+rm config.json
 my-cli build
-set NODE_ENV=development && my-cli build
-set NODE_ENV=production && my-cli build
+NODE_ENV=development my-cli build
+NODE_ENV=production my-cli build
 ```
 
 ## Git
