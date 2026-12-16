@@ -1,0 +1,48 @@
+{
+  "name": "lr17-cli",
+  "version": "1.0.0",
+  "description": "CLI-приложение для лабораторной работы №17",
+  "main": "bin/cli.js",
+  "bin": {
+    "my-cli": "bin/cli.js"
+  },
+  "scripts": {
+    "task1": "node task1.js",
+    "task2": "node task2.js",
+    "task3": "node task3.js",
+    "task4": "node task4.js",
+    "start": "node bin/cli.js",
+    "test": "jest --runInBand",
+    "build:bin": "pkg bin/cli.js --targets node18-win-x64 --output dist-bin/my-cli.exe"
+  },
+  "keywords": [
+    "cli",
+    "lab17"
+  ],
+  "author": "Шингель Милана",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "cli-progress": "^3.12.0",
+    "commander": "^12.1.0",
+    "inquirer": "^8.2.6",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.1.1",
+    "jest": "^29.7.0"
+  },
+  "pkg": {
+    "targets": [
+      "node18-win-x64"
+    ],
+    "outputPath": "dist-bin"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}
