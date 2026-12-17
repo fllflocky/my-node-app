@@ -1,0 +1,23 @@
+{
+  "name": "laba22-mysql",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЛР22: исследование методов подключения к MySQL и работы с БД (вариант 22)",
+  "main": "server.js",
+  "scripts": {
+    "connect": "node mysql-connect.js",
+    "crud": "node mysql-crud.js",
+    "errors": "node mysql-errors.js",
+    "dao": "node mysql-dao.js",
+    "migrate": "node migrations/migrate.js up",
+    "migrate:rollback": "node migrations/migrate.js down",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@koa/router": "^15.3.2",
+    "dotenv": "^17.2.3",
+    "koa": "^3.1.1",
+    "koa-bodyparser": "^4.4.1",
+    "mysql2": "^3.15.3"
+  }
+}

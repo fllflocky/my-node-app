@@ -1,0 +1,9 @@
+-- +up
+CREATE TABLE IF NOT EXISTS `groups` (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(20) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT IGNORE INTO `groups` (id, name) VALUES (1, 'ББМО-01-23'), (2, 'ББМО-02-23'), (3, 'ББМО-03-23')
+-- +down
+DROP TABLE IF EXISTS `groups`
