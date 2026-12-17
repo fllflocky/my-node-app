@@ -1,0 +1,4 @@
+[
+  { "name": "Анна", "group_name": "ББМО-01-23", "course": 2, "grade": 4.7, "email": "anna.lr23@example.com" },
+  { "name": "Олег", "group_name": "ББМО-01-23", "course": 2, "grade": 3.9, "email": "oleg.lr23@example.com" }
+]

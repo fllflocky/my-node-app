@@ -1,0 +1,22 @@
+{
+  "name": "laba23-mongodb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЛР23: работа с MongoDB средствами Node.js (вариант 22)",
+  "main": "server.js",
+  "scripts": {
+    "connect": "node mongodb-connect.js",
+    "crud": "node mongodb-crud.js",
+    "advanced": "node mongodb-advanced.js",
+    "transactions": "node mongodb-transactions.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@koa/router": "^15.3.2",
+    "dotenv": "^17.2.3",
+    "koa": "^3.1.1",
+    "koa-bodyparser": "^4.4.1",
+    "mongodb": "^6.20.0",
+    "ws": "^8.18.3"
+  }
+}
