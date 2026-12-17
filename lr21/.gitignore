@@ -1,0 +1,9 @@
+﻿# Генерируемые файлы ЛР21 (создаются при запуске скриптов)
+input.txt
+output-pipe.txt
+output-pipe-error.txt
+output-pipeline.txt
+output-pipeline-error.txt
+output-chain.txt
+students.csv
+errors.log
